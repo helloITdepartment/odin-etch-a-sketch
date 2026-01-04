@@ -20,6 +20,7 @@ function createGrid() {
 			// cell.style.backgroundColor = randomColor();
 			cell.style.borderStyle = "solid";
 			cell.style.borderColor = "black";
+			cell.style.borderWidth = "thin";
 
 			cell.style.flex = '1';
 			// cell.style.height = '10px';
