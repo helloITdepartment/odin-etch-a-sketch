@@ -1,8 +1,12 @@
 let GRIDSIZE = 16;
+const TRAILLENGTH = 30;
+let visibleCells = new Set();
+
 const container = document.querySelector("#container");
 
 function clearGrid() {
 	container.replaceChildren();
+	visibleCells = new Set();
 }
 
 function createGrid() {
@@ -25,8 +29,23 @@ function createGrid() {
 			cell.style.flex = '1';
 			// cell.style.height = '10px';
 			// cell.style.width = '10px';
-			cell.addEventListener("mouseenter", (e) => { e.target.style.backgroundColor = "black";});
-			cell.addEventListener("mouseleave", (e) => { e.target.style.backgroundColor = randomColor(); });
+			cell.addEventListener("mouseenter", () => { 
+				cell.style.backgroundColor = "black";
+				cell.style.opacity = 1.0;
+				visibleCells.add(cell);
+			});
+
+			cell.addEventListener("mouseleave", () => { 
+				cell.style.backgroundColor = randomColor(); 
+				visibleCells.forEach (function(cellInSet) {
+  					cellInSet.style.opacity -= 1/TRAILLENGTH;
+  					if (cellInSet.style.opacity <= 0) {
+  						visibleCells.delete(cellInSet);
+  						cellInSet.style.backgroundColor = "white";
+  						cellInSet.style.opacity = 1.0;
+  					}
+				})
+			});
 
 			row.appendChild(cell);
 		}
